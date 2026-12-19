@@ -1,1 +1,1 @@
-Morning Guard now follows your phone's current time zone when you travel, so the morning window, alarm, and streaks use local time.
+Start your goal or open your digest from a refreshed home screen. Enjoy a roomier Bible reader and finish your goal without scrolling to the end of the chapter. Digest alerts are easier to scan and tap, and separate Morning Guard builds no longer collect one another’s summaries.
