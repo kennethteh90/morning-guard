@@ -1,6 +1,11 @@
 package com.morningguard.app.ui.home
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.ui.semantics.heading
+import com.morningguard.app.ui.components.Sunrise
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
@@ -29,7 +34,6 @@ import androidx.compose.material.icons.outlined.Key
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Timer
-import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material.icons.outlined.WbSunny
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -67,7 +71,6 @@ import com.morningguard.app.R
 import com.morningguard.app.demo.DemoSession
 import com.morningguard.app.platform.PresenterMode
 import com.morningguard.data.auth.AuthState
-import com.morningguard.domain.gate.GateDigestPolicy
 import com.morningguard.domain.gate.GateEvaluation
 import com.morningguard.domain.gate.GateState
 import com.morningguard.domain.gate.PeaceBreakPolicy
@@ -146,19 +149,26 @@ fun HomeScreen(
     ) { padding ->
         Column(
             modifier = Modifier
+                .fillMaxWidth()
+                .wrapContentWidth(Alignment.CenterHorizontally)
+                .widthIn(max = 640.dp)
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState())
                 .padding(padding)
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             GateStatusCard(
                 gate = state.gate,
                 heldCount = state.digest.count,
-                peaceSessionUntilEpochMs = state.peaceSessionUntilEpochMs,
+                peaceActive = state.peaceSessionUntilEpochMs != null,
+                accessGranted = state.notificationAccessGranted,
+                onOpenGoal = onOpenGoal,
+                onOpenDigest = onOpenDigest,
             )
 
-            if (!state.notificationAccessGranted) {
+            if (state.gate != null && !state.notificationAccessGranted) {
                 val accessTitle = stringResource(R.string.a11y_notification_access_title)
                 val accessBody = stringResource(R.string.a11y_notification_access_body)
                 val accessFix = stringResource(R.string.a11y_notification_access_fix)
@@ -187,25 +197,15 @@ fun HomeScreen(
             }
 
             val peaceActive = state.peaceSessionUntilEpochMs != null
-            val canViewDigest = state.gate?.let(GateDigestPolicy::canViewDigest) == true
             val digestCount = state.digest.count
-            val showDigestPrimary = !peaceActive && canViewDigest && digestCount > 0
             val showEmergencyBypass =
                 state.gate?.state == GateState.LOCKED && state.gate?.reason == "morning_window"
 
             if (peaceActive) {
                 val remainingMin = ((state.peaceSessionUntilEpochMs!! - System.currentTimeMillis()) / 60_000)
                     .coerceAtLeast(1)
-                val peaceStatus = when {
-                    !state.notificationAccessGranted ->
-                        "Peace break · about $remainingMin min left. Turn on notification access above to hold alerts."
-                    digestCount > 0 ->
-                        "Peace break · about $remainingMin min left. $digestCount notification(s) in your digest."
-                    else ->
-                        "Peace break · about $remainingMin min left. Notifications are collected into your digest."
-                }
                 Text(
-                    peaceStatus,
+                    "About $remainingMin min left in your peace break",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -262,87 +262,6 @@ fun HomeScreen(
                     }
                 }
             } else {
-                when (state.gate?.state) {
-                    GateState.LOCKED -> {
-                        Button(onClick = onOpenGoal, modifier = Modifier.fillMaxWidth()) {
-                            Row(
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Icon(Icons.Outlined.WbSunny, contentDescription = stringResource(R.string.a11y_home_start_goal))
-                                Text("Start morning goal")
-                            }
-                        }
-                    }
-                    GateState.UNLOCKED -> {
-                        if (showDigestPrimary) {
-                            Button(onClick = onOpenDigest, modifier = Modifier.fillMaxWidth()) {
-                                Row(
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                ) {
-                                    Icon(Icons.Outlined.Notifications, contentDescription = null)
-                                    Text(stringResource(R.string.view_digest))
-                                }
-                            }
-                            Text(
-                                "$digestCount notification(s) in your digest.",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        } else {
-                            Text(
-                                "You're clear for now — notifications flow normally.",
-                                style = MaterialTheme.typography.bodyLarge,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                    }
-                    else -> {
-                        if (showDigestPrimary) {
-                            Button(onClick = onOpenDigest, modifier = Modifier.fillMaxWidth()) {
-                                Row(
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                ) {
-                                    Icon(Icons.Outlined.Notifications, contentDescription = null)
-                                    Text(stringResource(R.string.view_digest))
-                                }
-                            }
-                            Text(
-                                "$digestCount notification(s) in your digest.",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        } else {
-                            Text(
-                                "Outside your morning window. The gate activates during the hours you chose in setup.",
-                                style = MaterialTheme.typography.bodyLarge,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                    }
-                }
-
-                if (!canViewDigest && digestCount > 0) {
-                    Card(modifier = Modifier.fillMaxWidth()) {
-                        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            RowWithIcon(
-                                Icons.Outlined.Notifications,
-                                "$digestCount notification(s) in your digest",
-                            )
-                            Text(
-                                "Finish your morning goal to open the digest.",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                            OutlinedButton(onClick = onOpenGoal, modifier = Modifier.fillMaxWidth()) {
-                                Text("Go to morning goal")
-                            }
-                        }
-                    }
-                }
-
                 val gate = state.gate
                 if (gate != null && PeaceBreakPolicy.canOfferPeaceBreak(gate, peaceActive)) {
                     OutlinedButton(
@@ -360,22 +279,21 @@ fun HomeScreen(
                 }
             }
 
-            OutlinedButton(onClick = onOpenBibleReader, modifier = Modifier.fillMaxWidth()) {
+            OutlinedButton(onClick = onOpenBibleReader, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(Icons.Outlined.AutoStories, contentDescription = stringResource(R.string.a11y_home_read_bible))
-                    Text("Read Bible")
+                    Text(if (showEmergencyBypass) "Read Bible separately" else "Read Bible")
                 }
             }
 
-            HorizontalDivider(
-                modifier = Modifier.padding(top = 4.dp),
-                color = MaterialTheme.colorScheme.outlineVariant,
-            )
-
-            Card(modifier = Modifier.fillMaxWidth()) {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+            ) {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     HomeNavRow(
                         icon = Icons.Outlined.BarChart,
@@ -398,48 +316,19 @@ fun HomeScreen(
             }
 
             if (showEmergencyBypass) {
-                Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
-                ),
-            ) {
-                Column(
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                TextButton(
+                    onClick = onOpenEmergency,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
                 ) {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Icon(
-                            Icons.Outlined.Warning,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.error,
-                        )
-                        Text("Emergency bypass", style = MaterialTheme.typography.titleSmall)
-                    }
-                    Text(
-                        "For genuine emergencies only — unlocks notifications for about one hour.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    TextButton(
-                        onClick = onOpenEmergency,
-                        colors = ButtonDefaults.textButtonColors(
-                            contentColor = MaterialTheme.colorScheme.error,
-                        ),
-                    ) {
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Icon(Icons.Outlined.Key, contentDescription = stringResource(R.string.a11y_home_emergency))
-                            Text("Open emergency bypass")
-                        }
-                    }
+                    Icon(Icons.Outlined.Key, contentDescription = null)
+                    Text("Emergency bypass", modifier = Modifier.padding(start = 8.dp))
                 }
-                }
+                Text(
+                    "Unlocks notifications for about an hour in an emergency.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
     }
@@ -449,42 +338,66 @@ fun HomeScreen(
 private fun GateStatusCard(
     gate: GateEvaluation?,
     heldCount: Int,
-    peaceSessionUntilEpochMs: Long?,
+    peaceActive: Boolean,
+    accessGranted: Boolean,
+    onOpenGoal: () -> Unit,
+    onOpenDigest: () -> Unit,
 ) {
     if (gate == null) {
         GateStatusLoadingCard()
         return
     }
-    val gateState = gate.state
-    val reason = gate.reason
-    val peaceActive = peaceSessionUntilEpochMs != null
-    val (title, subtitle) = when {
-        peaceActive ->
-            "Peace break" to "Notifications go to your digest. Open it anytime below."
-        gateState == GateState.LOCKED ->
-            "Morning gate active" to "Complete your morning goal to release held notifications."
-        gateState == GateState.UNLOCKED ->
-            "Gate open" to friendlyReason(reason)
-        gateState == GateState.INACTIVE ->
-            "Gate resting" to "Outside your morning window."
-        else -> "Gate resting" to ""
+    val action = homeAction(gate, heldCount, peaceActive)
+    val locked = action == HomeAction.START_GOAL
+    val title = when {
+        peaceActive -> "Peace break"
+        locked -> "Morning Guard is on"
+        gate.state == GateState.UNLOCKED -> "Guard unlocked"
+        else -> "Guard resting"
+    }
+    val subtitle = when {
+        peaceActive && !accessGranted -> "Turn on notification access to hold new alerts."
+        peaceActive -> "Your digest is available throughout your break."
+        locked -> "Finish your goal to unlock your digest."
+        gate.state == GateState.UNLOCKED -> friendlyReason(gate.reason)
+        else -> "Outside your morning window."
+    }
+    val count = when (heldCount) {
+        0 -> "No notifications held"
+        1 -> "1 notification in your digest"
+        else -> "$heldCount notifications in your digest"
     }
     Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .semantics(mergeDescendants = true) {
-                contentDescription = "$title. $subtitle. $heldCount held in digest."
-            },
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(24.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f)),
     ) {
-        Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("Today", style = MaterialTheme.typography.labelLarge)
-            Text(title, style = MaterialTheme.typography.headlineMedium)
-            if (subtitle.isNotBlank()) {
-                Text(subtitle, style = MaterialTheme.typography.bodyMedium)
+        Sunrise()
+        Column(Modifier.padding(20.dp), Arrangement.spacedBy(6.dp)) {
+            Text(
+                title,
+                style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.semantics { heading() },
+            )
+            Text(subtitle, style = MaterialTheme.typography.bodyMedium)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Icon(Icons.Outlined.Notifications, contentDescription = null)
+                Text(count, style = MaterialTheme.typography.labelLarge)
             }
-            Text("$heldCount held in digest", style = MaterialTheme.typography.bodyLarge)
+            if (action != null) {
+                Button(
+                    onClick = if (locked) onOpenGoal else onOpenDigest,
+                    modifier = Modifier.padding(top = 8.dp).fillMaxWidth().heightIn(min = 52.dp),
+                ) {
+                    Icon(if (locked) Icons.Outlined.WbSunny else Icons.Outlined.Notifications, contentDescription = null)
+                    Text(if (locked) "Start morning goal" else stringResource(R.string.view_digest), Modifier.padding(start = 8.dp))
+                }
+            }
         }
     }
 }
@@ -567,18 +480,4 @@ private fun friendlyReason(reason: String): String = when (reason) {
     "emergency_bypass" -> "Emergency bypass is active."
     "peace_session" -> "Peace break is active."
     else -> reason.replace('_', ' ')
-}
-
-@Composable
-private fun RowWithIcon(
-    icon: ImageVector,
-    text: String,
-) {
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(icon, contentDescription = null)
-        Text(text, style = MaterialTheme.typography.bodyLarge)
-    }
 }

@@ -51,7 +51,7 @@ class ScreenshotDemoSeeder @Inject constructor(
                 morningGoal = MorningGoalConfig(
                     type = GoalType.BIBLE_CHAPTER,
                     bibleTranslation = "web",
-                    bibleBook = "Psalm",
+                    bibleBook = "Psalms",
                     bibleChapter = 23,
                 ),
                 onboardingCompleted = true,
@@ -76,7 +76,7 @@ class ScreenshotDemoSeeder @Inject constructor(
             store.copy(
                 progress = MorningGoalProgress(
                     dateKey = today,
-                    config = MorningGoalConfig(type = GoalType.BIBLE_CHAPTER, bibleBook = "Psalm", bibleChapter = 23),
+                    config = MorningGoalConfig(type = GoalType.BIBLE_CHAPTER, bibleBook = "Psalms", bibleChapter = 23),
                     startedAtEpochMs = now - 60_000,
                 ),
                 morningHistory = history,
@@ -122,7 +122,7 @@ class ScreenshotDemoSeeder @Inject constructor(
         bibleHighlightRepository.save(
             BibleHighlight(
                 translationId = "niv",
-                book = "Psalm",
+                book = "Psalms",
                 chapter = 23,
                 label = "Psalm 23 (NIV)",
                 excerpt = "The Lord is my shepherd, I lack nothing.",

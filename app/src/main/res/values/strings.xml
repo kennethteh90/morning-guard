@@ -4,7 +4,7 @@
     <string name="notification_listener_label">Morning Guard</string>
     <string name="digest_channel_name">Morning digest</string>
     <string name="digest_channel_description">Aggregated notifications held during your morning goal</string>
-    <string name="digest_explanation">These alerts were removed from your status bar while the morning gate was on. Android does not let apps put them back in the shade — tap an item to open that app, or dismiss the log when you are done.</string>
+    <string name="digest_explanation">Tap an alert to open its app and remove it from the digest. Held alerts stay here instead of returning to the status bar.</string>
     <string name="dismiss_digest_log">Dismiss digest log</string>
     <string name="view_digest">View digest</string>
     <string name="alarm_channel_name">Morning alarm</string>

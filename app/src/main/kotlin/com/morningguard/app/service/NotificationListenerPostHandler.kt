@@ -1,5 +1,6 @@
 package com.morningguard.app.service
 
+import com.morningguard.app.notification.DigestNotificationManager
 import com.morningguard.domain.gate.GateEvaluation
 import com.morningguard.domain.gate.GateState
 import com.morningguard.domain.model.UserSettings
@@ -9,6 +10,14 @@ import com.morningguard.domain.notification.NotificationPolicy
  * Pure decision logic for [MorningNotificationListenerService] — unit-tested without a bound service.
  */
 internal object NotificationListenerPostHandler {
+
+    // Co-installed builds must not feed each other's ongoing summaries back into the digest.
+    private val guardPackages = setOf(
+        "com.morningguard.app",
+        "com.morningguard.app.demo",
+        "com.morningguard.app.screenshot",
+        "com.morningguard.app.demo.screenshot",
+    )
 
     data class PostAction(
         val shouldIntercept: Boolean,
@@ -22,7 +31,13 @@ internal object NotificationListenerPostHandler {
         settings: UserSettings,
         evaluation: GateEvaluation,
         appPackageName: String,
+        channelId: String? = null,
     ): PostAction {
+        if (channelId == DigestNotificationManager.CHANNEL_ID &&
+            packageName != appPackageName && packageName in guardPackages
+        ) {
+            return PostAction(shouldIntercept = false, skipReason = "sibling_digest")
+        }
         val intercept = NotificationPolicy.shouldIntercept(
             packageName = packageName,
             category = category,

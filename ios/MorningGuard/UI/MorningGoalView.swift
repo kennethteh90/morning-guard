@@ -239,7 +239,7 @@ struct MorningGoalView: View {
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.borderedProminent)
-                    .tint(bibleGoalTimerReady ? MGTheme.accent : MGTheme.disabledControl)
+                    .tint(bibleGoalTimerReady ? MGTheme.primaryAction : MGTheme.disabledControl)
                     .disabled(isCompletingGoal)
                     .accessibilityLabel(L10n.tr("a11y.goal.complete"))
                     .accessibilityHint(L10n.tr("a11y.goal.complete.hint"))
@@ -256,7 +256,7 @@ struct MorningGoalView: View {
                                 .frame(maxWidth: .infinity)
                         }
                         .buttonStyle(.borderedProminent)
-                        .tint(MGTheme.accent)
+                        .tint(MGTheme.primaryAction)
                         .disabled(isCompletingGoal)
                         .accessibilityLabel(L10n.tr("a11y.goal.complete"))
                         .accessibilityHint(L10n.tr("a11y.goal.complete.hint"))
@@ -272,9 +272,9 @@ struct MorningGoalView: View {
 
     private var goalCompleteCard: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Label(L10n.tr("goal.complete.success_title"), systemImage: "sun.max.fill")
-                .font(.headline)
-                .foregroundStyle(MGTheme.accent)
+            Label(L10n.tr("goal.complete.success_title"), systemImage: "checkmark.seal.fill")
+                .font(.title3.weight(.semibold))
+                .accessibilityAddTraits(.isHeader)
             Text(
                 config.type == .bibleChapter
                     ? L10n.tr("goal.complete.success_bible")
@@ -282,11 +282,15 @@ struct MorningGoalView: View {
             )
             .font(.subheadline)
             .foregroundStyle(.secondary)
-            Button(L10n.tr("goal.back_home")) {
+            Button {
                 leaveGoalScreen()
+            } label: {
+                Text(L10n.tr("goal.back_home"))
+                    .frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
-            .tint(MGTheme.accent)
+            .controlSize(.large)
+            .tint(MGTheme.primaryAction)
             .frame(maxWidth: .infinity)
             .accessibilityLabel(L10n.tr("a11y.goal.back_home"))
             .accessibilityHint(L10n.tr("a11y.goal.back_home.hint"))

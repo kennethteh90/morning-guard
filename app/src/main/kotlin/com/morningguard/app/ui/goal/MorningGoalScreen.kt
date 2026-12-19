@@ -2,6 +2,7 @@ package com.morningguard.app.ui.goal
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -173,6 +174,23 @@ fun MorningGoalScreen(
         )
     }
 
+    val completeButton: @Composable () -> Unit = {
+        Button(
+            onClick = { viewModel.completeGoal() },
+            enabled = state.canComplete && !state.isCompletingGoal,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+        ) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (state.isCompletingGoal) {
+                    CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
+                } else {
+                    Icon(Icons.Outlined.CheckCircle, contentDescription = null)
+                }
+                Text("Complete morning goal")
+            }
+        }
+    }
+
     ScreenScaffold(
         title = if (browseOnly) "Bible" else "Morning goal",
         onBack = onBack,
@@ -220,14 +238,19 @@ fun MorningGoalScreen(
                 )
                 }
                 showBible -> {
-                    BibleChapterNavBar(
-                        book = state.config.bibleBook,
-                        chapter = state.config.bibleChapter,
-                        titleAlpha = bottomNavTitleAlpha,
-                        onOpenBookChapter = { bookSheetOpen = true },
-                        onPrevious = { viewModel.stepBibleChapter(-1) },
-                        onNext = { viewModel.stepBibleChapter(1) },
-                    )
+                    Column {
+                        if (!browseOnly && (state.canComplete || state.isCompletingGoal)) {
+                            Box(Modifier.padding(horizontal = 20.dp, vertical = 4.dp)) { completeButton() }
+                        }
+                        BibleChapterNavBar(
+                            book = state.config.bibleBook,
+                            chapter = state.config.bibleChapter,
+                            titleAlpha = bottomNavTitleAlpha,
+                            onOpenBookChapter = { bookSheetOpen = true },
+                            onPrevious = { viewModel.stepBibleChapter(-1) },
+                            onNext = { viewModel.stepBibleChapter(1) },
+                        )
+                    }
                 }
             }
         },
@@ -237,7 +260,7 @@ fun MorningGoalScreen(
                 .padding(padding)
                 .verticalScroll(scrollState),
         ) {
-            if (!browseOnly) {
+            if (!browseOnly && !showBible) {
                 GoalHeaderCard(type = state.config.type)
             }
 
@@ -290,21 +313,7 @@ fun MorningGoalScreen(
             }
 
             if (!browseOnly) {
-                Button(
-                    onClick = { viewModel.completeGoal() },
-                    enabled = state.canComplete && !state.isCompletingGoal,
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        if (state.isCompletingGoal) {
-                            CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
-                        } else {
-                            Icon(Icons.Outlined.CheckCircle, contentDescription = null)
-                        }
-                        Text("Complete morning goal")
-                    }
-                }
-
+                if (!showBible) completeButton()
                 if (!state.canComplete) {
                     Text(
                         completionHint(
@@ -374,7 +383,10 @@ private fun BibleGoalBody(
 ) {
     val translationLabel = BibleTranslations.chipLabel(translationId)
 
-    Card(modifier = Modifier.fillMaxWidth()) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+    ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(
                 modifier = Modifier
@@ -419,19 +431,21 @@ private fun BibleGoalBody(
             }
             if (!browseOnly) {
                 Text(
-                    "Chapter $chapter of ${BibleCanon.chapterCount(book)} · next chapter after you complete today",
+                    "Chapter $chapter of ${BibleCanon.chapterCount(book)} · Completing your goal advances the chapter.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Text("Reading progress", style = MaterialTheme.typography.titleLarge)
+                Text(
+                    if (elapsedSec >= requiredSec) "Reading time complete" else "Reading time · ${requiredSec - elapsedSec}s left",
+                    style = MaterialTheme.typography.titleMedium,
+                )
                 LinearProgressIndicator(
                     progress = { min(1f, elapsedSec.toFloat() / requiredSec) },
                     modifier = Modifier.fillMaxWidth(),
                 )
-                Text("$elapsedSec / $requiredSec seconds on screen")
             }
             Text(
-                "Tap verses to highlight, or tap a highlighted verse to remove. The bottom bar has Save or Delete.",
+                "Tap a verse to highlight, copy or add a note.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

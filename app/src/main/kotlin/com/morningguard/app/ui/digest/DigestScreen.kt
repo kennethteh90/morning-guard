@@ -27,10 +27,11 @@ import androidx.compose.runtime.remember
 import android.view.WindowManager
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.onClick
-import androidx.compose.ui.semantics.role
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import android.content.ContextWrapper
@@ -43,9 +44,8 @@ import com.morningguard.app.R
 import com.morningguard.app.platform.AppDebugFlags
 import com.morningguard.app.ui.components.ScreenScaffold
 import com.morningguard.domain.model.CapturedNotification
-import java.time.Instant
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
+import android.text.format.DateFormat
+import java.util.Date
 
 @Composable
 fun DigestScreen(
@@ -107,37 +107,32 @@ fun DigestScreen(
             modifier = Modifier.padding(padding),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            item {
-                Text(
-                    stringResource(R.string.digest_explanation),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
-                )
-                Text(
-                    "Tap an item to open that app. It will be removed from this list once opened.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
-                )
-            }
             if (state.notifications.isEmpty()) {
                 item {
                     DigestEmptyState()
                 }
             } else {
+                item {
+                    Text(
+                        stringResource(R.string.digest_explanation),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(vertical = 4.dp),
+                    )
+                }
                 state.groups.forEach { group ->
                     item(key = "header-${group.packageName}") {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 20.dp, vertical = 4.dp),
+                                .padding(top = 4.dp),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
                                 "${group.label} (${group.items.size})",
                                 style = MaterialTheme.typography.titleMedium,
+                                modifier = Modifier.weight(1f).semantics { heading() },
                             )
                             TextButton(onClick = { viewModel.dismissAllFromApp(group.packageName) }) {
                                 Text("Dismiss all")
@@ -160,7 +155,7 @@ fun DigestScreen(
                         },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 20.dp, vertical = 8.dp),
+                            .padding(vertical = 8.dp),
                     ) {
                         Text(stringResource(R.string.dismiss_digest_log))
                     }
@@ -206,41 +201,23 @@ private fun DigestItemCard(
     appLabel: String,
     onOpen: () -> Unit,
 ) {
-    val time = DateTimeFormatter.ofPattern("h:mm a").format(
-        Instant.ofEpochMilli(item.postedAtEpochMs).atZone(ZoneId.systemDefault()),
-    )
+    val time = DateFormat.getTimeFormat(LocalContext.current).format(Date(item.postedAtEpochMs))
     val openLabel = stringResource(R.string.a11y_digest_open_app, appLabel)
-    val bodySummary = buildString {
-        append(appLabel)
-        append(". ")
-        append(item.title)
-        if (item.text.isNotBlank()) {
-            append(". ")
-            append(item.text)
-        }
-        append(". ")
-        append(time)
-    }
     Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 20.dp)
-            .semantics(mergeDescendants = true) {
-                role = Role.Button
-                contentDescription = bodySummary
-                onClick(label = openLabel) {
-                    onOpen()
-                    true
-                }
-            },
+            .clip(MaterialTheme.shapes.medium)
+            .clickable(role = Role.Button, onClickLabel = openLabel, onClick = onOpen),
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(appLabel, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-            Text(item.title, style = MaterialTheme.typography.titleMedium)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(item.title.ifBlank { appLabel }, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                Text(time, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             if (item.text.isNotBlank()) {
                 Text(item.text, style = MaterialTheme.typography.bodyMedium)
             }
-            Text(time, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

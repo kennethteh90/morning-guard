@@ -2,6 +2,7 @@ import SwiftUI
 
 enum MGTheme {
     static let accent = Color(red: 0.92, green: 0.55, blue: 0.20)
+    static let primaryAction = Color(red: 0.48, green: 0.25, blue: 0.12)
     static let surface = Color(.secondarySystemGroupedBackground)
     static let background = Color(.systemGroupedBackground)
 

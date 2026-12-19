@@ -142,10 +142,11 @@ private struct VerseLineView: View {
                     .foregroundStyle(.secondary)
                     .frame(minWidth: 22, alignment: .trailing)
                 Text(text)
-                    .font(.body)
-                    .lineSpacing(4)
+                    .font(.system(.body, design: .serif))
+                    .lineSpacing(6)
                     .multilineTextAlignment(.leading)
                     .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.trailing, showSelection ? 20 : 0)
             }
             .padding(.vertical, 6)
             .padding(.horizontal, 8)

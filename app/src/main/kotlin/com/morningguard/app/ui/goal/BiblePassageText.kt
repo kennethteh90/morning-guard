@@ -49,6 +49,8 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.font.FontFamily
 import com.morningguard.domain.bible.BibleHighlight
 import com.morningguard.domain.bible.BibleHighlightColors
 import com.morningguard.domain.bible.BibleHighlightVerses
@@ -421,7 +423,7 @@ private fun VerseLine(
         )
         Text(
             text,
-            style = MaterialTheme.typography.bodyLarge,
+            style = MaterialTheme.typography.bodyLarge.copy(fontFamily = FontFamily.Serif, fontSize = 19.sp, lineHeight = 30.sp),
             modifier = Modifier.weight(1f),
         )
     }

@@ -80,6 +80,7 @@ class MorningNotificationListenerService : android.service.notification.Notifica
             settings = settings,
             evaluation = evaluation,
             appPackageName = packageName,
+            channelId = sbn.notification.channelId,
         )
 
         if (!action.shouldIntercept) {

@@ -1,13 +1,19 @@
 package com.morningguard.app.ui.goal
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import com.morningguard.app.ui.components.Sunrise
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -31,44 +37,44 @@ fun GoalSuccessScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(32.dp),
+            .safeDrawingPadding()
+            .verticalScroll(rememberScrollState())
+            .padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Icon(
-            Icons.Outlined.CheckCircle,
-            contentDescription = stringResource(R.string.a11y_goal_complete),
-            tint = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.padding(bottom = 8.dp),
-        )
+        Column(Modifier.clip(RoundedCornerShape(24.dp)), horizontalAlignment = Alignment.CenterHorizontally) {
+            Sunrise()
+        }
         Text(
             "Morning goal complete",
+            color = MaterialTheme.colorScheme.primary,
             style = MaterialTheme.typography.headlineMedium,
             textAlign = TextAlign.Center,
         )
         Text(
             if (heldCount > 0) {
-                "Notifications are flowing again. You have $heldCount held " +
-                    "notification${if (heldCount == 1) "" else "s"} to read in your digest."
+                if (heldCount == 1) "Guard unlocked. One notification is ready to read."
+                else "Guard unlocked. $heldCount notifications are ready to read."
             } else {
-                "Notifications are flowing again. Nothing was held this morning."
+                "Notifications are flowing again. Your digest is empty."
             },
             style = MaterialTheme.typography.bodyLarge,
             textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         if (heldCount > 0) {
-            Button(onClick = onViewDigest, modifier = Modifier.fillMaxWidth()) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(onClick = onViewDigest, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(
                         Icons.Outlined.Notifications,
-                        contentDescription = stringResource(R.string.a11y_home_view_digest),
+                        contentDescription = null,
                     )
-                    Text("View digest")
+                    Text(stringResource(R.string.view_digest))
                 }
             }
         }
-        OutlinedButton(onClick = onGoHome, modifier = Modifier.fillMaxWidth()) {
+        OutlinedButton(onClick = onGoHome, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
             Text(if (heldCount > 0) "Back to home" else "Done")
         }
     }

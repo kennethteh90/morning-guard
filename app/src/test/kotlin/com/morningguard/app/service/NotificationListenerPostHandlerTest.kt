@@ -40,6 +40,26 @@ class NotificationListenerPostHandlerTest {
     }
 
     @Test
+    fun `only sibling digest summaries are excluded across builds`() {
+        fun intercept(source: String, channel: String, listener: String = "com.morningguard.app") =
+            NotificationListenerPostHandler.evaluatePost(
+                packageName = source,
+                category = null,
+                settings = settings,
+                evaluation = GateEvaluation(GateState.LOCKED, "2026-12-19", "morning_window"),
+                appPackageName = listener,
+                channelId = channel,
+            ).shouldIntercept
+
+        val digest = "morning_guard_digest"
+        assertFalse(intercept("com.morningguard.app.screenshot", digest))
+        assertFalse(intercept("com.morningguard.app", digest, "com.morningguard.app.screenshot"))
+        assertFalse(intercept("com.morningguard.app.demo", digest))
+        assertTrue(intercept("com.morningguard.app.demo", "other"))
+        assertTrue(intercept("com.example", digest))
+    }
+
+    @Test
     fun `cancel only after successful capture`() {
         assertFalse(NotificationListenerPostHandler.shouldCancelAfterCapture(null))
         assertTrue(NotificationListenerPostHandler.shouldCancelAfterCapture(42L))
