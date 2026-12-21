@@ -5,6 +5,7 @@ import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import dagger.hilt.android.qualifiers.ApplicationContext
 import io.github.jan.supabase.auth.SessionManager
+import io.github.jan.supabase.auth.exception.NoSessionFoundException
 import io.github.jan.supabase.auth.user.UserSession
 import java.io.File
 import java.security.KeyStore
@@ -124,11 +125,11 @@ class KeystoreSessionManager internal constructor(
         }
     }
 
-    override suspend fun loadSession(): UserSession? {
+    override suspend fun loadSession(): UserSession {
         return withContext(Dispatchers.IO) {
             val file = sessionFile
             if (!file.exists()) {
-                return@withContext null
+                throw NoSessionFoundException()
             }
             val plaintext = cipher.decrypt(file.readBytes()).decodeToString()
             json.decodeFromString(UserSession.serializer(), plaintext)

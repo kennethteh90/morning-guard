@@ -6,9 +6,10 @@ import io.github.jan.supabase.auth.user.UserSession
 import java.io.File
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
+import io.github.jan.supabase.auth.exception.NoSessionFoundException
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -41,10 +42,17 @@ class KeystoreSessionManagerTest {
         manager.saveSession(session)
         val loaded = manager.loadSession()
 
-        assertNotNull(loaded)
-        assertEquals(session.accessToken, loaded?.accessToken)
-        assertEquals(session.refreshToken, loaded?.refreshToken)
-        assertEquals(session.user?.id, loaded?.user?.id)
+        assertEquals(session.accessToken, loaded.accessToken)
+        assertEquals(session.refreshToken, loaded.refreshToken)
+        assertEquals(session.user?.id, loaded.user?.id)
+    }
+
+    @Test
+    fun loadSessionThrowsWhenNoSessionIsStored() = runTest {
+        val error = runCatching { manager.loadSession() }.exceptionOrNull()
+
+        assertEquals(NoSessionFoundException::class, error?.let { it::class })
+        assertNull(manager.loadSessionOrNull())
     }
 
     @Test

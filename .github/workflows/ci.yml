@@ -16,9 +16,9 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     container:
-      image: cimg/android:2024.04.1
+      image: cimg/android:2026.12.1
     steps:
-      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Configure local.properties
         env:
@@ -37,6 +37,7 @@ jobs:
             if [ -n "$GOOGLE_WEB_CLIENT_ID" ]; then echo "GOOGLE_WEB_CLIENT_ID=$GOOGLE_WEB_CLIENT_ID"; fi
             if [ -n "$BIBLE_PROXY_BASE_URL" ]; then echo "BIBLE_PROXY_BASE_URL=$BIBLE_PROXY_BASE_URL"; fi
             if [ -n "$PLAY_CLOUD_PROJECT_NUMBER" ]; then echo "PLAY_CLOUD_PROJECT_NUMBER=$PLAY_CLOUD_PROJECT_NUMBER"; fi
+            true
           } > local.properties
 
       - name: Run unit tests
