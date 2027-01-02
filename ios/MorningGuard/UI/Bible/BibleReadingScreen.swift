@@ -97,9 +97,38 @@ struct BibleReadingScreen: View {
                 if loading {
                     ProgressView(L10n.tr("bible.loading_chapter"))
                         .frame(maxWidth: .infinity)
+                        .padding(.vertical, 32)
                 } else if errorMessage != nil {
                     EmptyView()
                 } else if let passage, !passage.blocks.isEmpty {
+                    // Editorial Chapter Header
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack(alignment: .firstTextBaseline) {
+                            Text("\(config.bibleBook) \(config.bibleChapter)")
+                                .font(.system(.largeTitle, design: .serif).weight(.bold))
+                                .foregroundStyle(.primary)
+                            Spacer()
+                            if !showsTranslationInToolbar {
+                                Text(BibleTranslations.chipLabel(id: config.bibleTranslation))
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(MGTheme.forestText)
+                                    .padding(.horizontal, 9)
+                                    .padding(.vertical, 4)
+                                    .background(MGTheme.forestTint, in: Capsule())
+                            }
+                        }
+                        Rectangle()
+                            .fill(
+                                LinearGradient(
+                                    colors: [MGTheme.accent.opacity(0.65), MGTheme.accent.opacity(0.0)],
+                                    startPoint: .leading,
+                                    endPoint: .trailing
+                                )
+                            )
+                            .frame(width: 72, height: 2)
+                    }
+                    .padding(.bottom, 4)
+
                     BiblePassageView(
                         blocks: passage.blocks,
                         savedHighlights: chapterHighlights,
@@ -114,6 +143,7 @@ struct BibleReadingScreen: View {
             }
             .padding(MGTheme.standardPadding)
         }
+        .background(MGTheme.background.ignoresSafeArea())
         .coordinateSpace(name: "bibleScroll")
         .onChange(of: chapterLoadKey) { _, _ in
             navigationToolbarHidden = false
@@ -220,21 +250,31 @@ struct BibleReadingScreen: View {
     }
 
     private var bibleTipCard: some View {
-        HStack(alignment: .top, spacing: 10) {
+        HStack(alignment: .center, spacing: 10) {
             Image(systemName: "hand.tap.fill")
+                .font(.subheadline)
                 .foregroundStyle(MGTheme.accent)
-            VStack(alignment: .leading, spacing: 6) {
-                Text(L10n.tr("bible.tip.body"))
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                Button(L10n.tr("bible.tip.dismiss")) { bibleReaderTipSeen = true }
-                    .font(.subheadline.weight(.semibold))
-                    .accessibilityLabel(L10n.tr("a11y.bible.tip.dismiss"))
-            }
+            Text(L10n.tr("bible.tip.body"))
+                .font(.footnote)
+                .foregroundStyle(MGTheme.inkSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 4)
+            Button(L10n.tr("bible.tip.dismiss")) { bibleReaderTipSeen = true }
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(MGTheme.forestText)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(MGTheme.forestTint, in: Capsule())
+                .accessibilityLabel(L10n.tr("a11y.bible.tip.dismiss"))
         }
-        .padding(14)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 10)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(MGTheme.accent.opacity(0.1), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .background(MGTheme.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .strokeBorder(MGTheme.hairline, lineWidth: 1)
+        )
         .accessibilityElement(children: .combine)
         .accessibilityLabel(L10n.tr("a11y.bible.tip"))
     }

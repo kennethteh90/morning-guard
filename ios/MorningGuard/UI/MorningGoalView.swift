@@ -59,8 +59,36 @@ struct MorningGoalView: View {
         }
     }
 
+    private var bibleReadingProgressFraction: Double {
+        guard morningGoalCompletionAllowed else { return 0 }
+        let elapsed = Double(progress?.onScreenSeconds ?? 0)
+        return min(1.0, max(0.0, elapsed / 60.0))
+    }
+
     private var bibleGoalLayout: some View {
         VStack(spacing: 0) {
+            if morningGoalCompletionAllowed && progress?.isComplete != true {
+                GeometryReader { geo in
+                    ZStack(alignment: .leading) {
+                        Rectangle()
+                            .fill(MGTheme.hairline)
+                        Rectangle()
+                            .fill(
+                                LinearGradient(
+                                    colors: bibleGoalTimerReady
+                                        ? [MGTheme.primaryAction, MGTheme.primaryAction]
+                                        : [MGTheme.accent, Color(red: 0.96, green: 0.72, blue: 0.34)],
+                                    startPoint: .leading,
+                                    endPoint: .trailing
+                                )
+                            )
+                            .frame(width: geo.size.width * bibleReadingProgressFraction)
+                            .animation(.easeInOut(duration: 0.6), value: bibleReadingProgressFraction)
+                    }
+                }
+                .frame(height: 3)
+                .accessibilityHidden(true)
+            }
             if appState.gateService.evaluation.state == .inactive {
                 outsideWindowBanner
                     .padding(.horizontal, MGTheme.standardPadding)
@@ -76,13 +104,17 @@ struct MorningGoalView: View {
                 navigationToolbarHidden: $bibleNavigationToolbarHidden
             )
             completionFooter
-                .padding(MGTheme.standardPadding)
+                .padding(.horizontal, MGTheme.standardPadding)
+                .padding(.top, 10)
+                .padding(.bottom, 14)
+                .background(MGTheme.background)
             if MGDebugFlags.showDebugPanels {
                 goalDebugFooter
                     .padding(.horizontal, MGTheme.standardPadding)
                     .padding(.bottom, MGTheme.standardPadding)
             }
         }
+        .background(MGTheme.background.ignoresSafeArea())
     }
 
     private var nonBibleLayout: some View {
@@ -171,42 +203,139 @@ struct MorningGoalView: View {
         .accessibilityLabel(L10n.tr("a11y.goal.header"))
     }
 
+    private var focusProgressFraction: Double {
+        let elapsed = Double(progress?.onScreenSeconds ?? 0)
+        let required = max(1.0, Double(config.focusMinutes * 60))
+        return min(1.0, max(0.0, elapsed / required))
+    }
+
     private var timedFocusBody: some View {
-        VStack(spacing: 12) {
-            Text(timerLabel)
-                .font(.system(.title, design: .rounded).monospacedDigit())
-                .accessibilityLabel(L10n.tr("a11y.goal.timer"))
-            Text(L10n.tr("goal.timer.stay_open"))
-                .foregroundStyle(.secondary)
+        MGCard(padding: 28) {
+            VStack(spacing: 22) {
+                ZStack {
+                    Circle()
+                        .fill(MGTheme.dawnTint.opacity(0.65))
+                        .frame(width: 212, height: 212)
+
+                    Circle()
+                        .stroke(MGTheme.hairline, lineWidth: 10)
+                        .frame(width: 184, height: 184)
+
+                    Circle()
+                        .trim(from: 0, to: max(0.015, focusProgressFraction))
+                        .stroke(
+                            LinearGradient(
+                                colors: [MGTheme.accent, Color(red: 0.96, green: 0.74, blue: 0.35)],
+                                startPoint: .topTrailing,
+                                endPoint: .bottomLeading
+                            ),
+                            style: StrokeStyle(lineWidth: 10, lineCap: .round)
+                        )
+                        .frame(width: 184, height: 184)
+                        .rotationEffect(.degrees(-90))
+                        .animation(.easeInOut(duration: 0.8), value: focusProgressFraction)
+
+                    VStack(spacing: 6) {
+                        Text(timerLabel)
+                            .font(.system(size: 42, weight: .bold, design: .serif).monospacedDigit())
+                            .foregroundStyle(.primary)
+                            .accessibilityLabel(L10n.tr("a11y.goal.timer"))
+                        Text(focusProgressFraction >= 1.0 ? "Ready" : "Remaining")
+                            .font(.caption.weight(.semibold))
+                            .textCase(.uppercase)
+                            .tracking(0.8)
+                            .foregroundStyle(MGTheme.inkSecondary)
+                    }
+                }
+
+                VStack(spacing: 6) {
+                    if let progress {
+                        Text("\(MorningGoalTimeFormat.format(seconds: progress.onScreenSeconds)) of \(config.focusMinutes)m elapsed")
+                            .font(.footnote.weight(.medium).monospacedDigit())
+                            .foregroundStyle(MGTheme.forestText)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 5)
+                            .background(MGTheme.forestTint, in: Capsule())
+                    }
+                    Text(L10n.tr("goal.timer.stay_open"))
+                        .font(.subheadline)
+                        .foregroundStyle(MGTheme.inkSecondary)
+                        .multilineTextAlignment(.center)
+                }
+            }
+            .frame(maxWidth: .infinity)
         }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 24)
+    }
+
+    private var stepProgressFraction: Double {
+        let current = Double(todaySteps ?? 0)
+        let target = max(1.0, Double(config.stepTarget))
+        return min(1.0, max(0.0, current / target))
     }
 
     private var stepBody: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            if appState.healthKitStepReader.isAvailable {
-                Text(L10n.tr("goal.steps.today_format", todaySteps ?? 0, config.stepTarget))
-                    .font(.title2.monospacedDigit())
-                    .minimumScaleFactor(0.8)
-                    .accessibilityLabel(L10n.tr("a11y.goal.progress"))
-                Button(L10n.tr("goal.steps.refresh")) {
-                    Task { await refreshSteps() }
+        MGCard(padding: 24) {
+            VStack(spacing: 18) {
+                if appState.healthKitStepReader.isAvailable {
+                    ZStack {
+                        Circle()
+                            .stroke(MGTheme.hairline, lineWidth: 10)
+                            .frame(width: 172, height: 172)
+                        Circle()
+                            .trim(from: 0, to: max(0.015, stepProgressFraction))
+                            .stroke(
+                                MGTheme.primaryAction,
+                                style: StrokeStyle(lineWidth: 10, lineCap: .round)
+                            )
+                            .frame(width: 172, height: 172)
+                            .rotationEffect(.degrees(-90))
+                            .animation(.spring(response: 0.5, dampingFraction: 0.8), value: stepProgressFraction)
+
+                        VStack(spacing: 4) {
+                            Image(systemName: "figure.walk")
+                                .font(.title3.weight(.semibold))
+                                .foregroundStyle(MGTheme.primaryAction)
+                            Text("\(todaySteps ?? 0)")
+                                .font(.system(size: 32, weight: .bold, design: .serif).monospacedDigit())
+                                .minimumScaleFactor(0.75)
+                            Text("of \(config.stepTarget) steps")
+                                .font(.caption)
+                                .foregroundStyle(MGTheme.inkSecondary)
+                        }
+                        .accessibilityElement(children: .combine)
+                        .accessibilityLabel(L10n.tr("a11y.goal.progress"))
+                    }
+
+                    Button {
+                        Task { await refreshSteps() }
+                    } label: {
+                        Label(L10n.tr("goal.steps.refresh"), systemImage: "arrow.clockwise")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(MGTheme.primaryAction)
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 9)
+                            .background(MGTheme.forestTint, in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(isCompletingGoal)
+                    .mgMinimumTapTarget()
+                    .accessibilityLabel(L10n.tr("a11y.goal.refresh_steps"))
+                    .accessibilityHint(L10n.tr("a11y.goal.refresh_steps.hint"))
+
+                    if let stepsUnavailableMessage {
+                        Text(stepsUnavailableMessage)
+                            .font(.caption)
+                            .foregroundStyle(MGTheme.error)
+                            .multilineTextAlignment(.center)
+                            .accessibilityLabel(stepsUnavailableMessage)
+                    }
+                } else {
+                    Text(L10n.tr("goal.steps.unavailable"))
+                        .font(.subheadline)
+                        .foregroundStyle(MGTheme.inkSecondary)
                 }
-                .disabled(isCompletingGoal)
-                .mgMinimumTapTarget()
-                .accessibilityLabel(L10n.tr("a11y.goal.refresh_steps"))
-                .accessibilityHint(L10n.tr("a11y.goal.refresh_steps.hint"))
-                if let stepsUnavailableMessage {
-                    Text(stepsUnavailableMessage)
-                        .font(.caption)
-                        .foregroundStyle(MGTheme.error)
-                        .accessibilityLabel(stepsUnavailableMessage)
-                }
-            } else {
-                Text(L10n.tr("goal.steps.unavailable"))
-                    .foregroundStyle(.secondary)
             }
+            .frame(maxWidth: .infinity)
         }
     }
 
@@ -235,35 +364,45 @@ struct MorningGoalView: View {
                     Button {
                         attemptCompleteGoal()
                     } label: {
-                        Label(L10n.tr("goal.complete_button"), systemImage: "checkmark.circle.fill")
-                            .frame(maxWidth: .infinity)
+                        HStack(spacing: 8) {
+                            Image(systemName: bibleGoalTimerReady ? "checkmark.circle.fill" : "clock")
+                                .font(.subheadline.weight(.semibold))
+                            Text(L10n.tr("goal.complete_button"))
+                        }
                     }
-                    .buttonStyle(.borderedProminent)
-                    .tint(bibleGoalTimerReady ? MGTheme.primaryAction : MGTheme.disabledControl)
+                    .buttonStyle(
+                        MGPrimaryButtonStyle(
+                            backgroundColor: bibleGoalTimerReady ? MGTheme.primaryAction : MGTheme.disabledControl,
+                            foregroundColor: bibleGoalTimerReady ? MGTheme.onAccent : MGTheme.inkSecondary
+                        )
+                    )
                     .disabled(isCompletingGoal)
                     .accessibilityLabel(L10n.tr("a11y.goal.complete"))
                     .accessibilityHint(L10n.tr("a11y.goal.complete.hint"))
                 } else {
-                    Text(progressLabel(progress: progress))
-                        .font(.callout)
-                        .foregroundStyle(.secondary)
-                        .accessibilityLabel(L10n.tr("a11y.goal.progress"))
+                    if config.type != .timedFocus {
+                        Text(progressLabel(progress: progress))
+                            .font(.callout)
+                            .foregroundStyle(MGTheme.inkSecondary)
+                            .accessibilityLabel(L10n.tr("a11y.goal.progress"))
+                    }
                     if appState.gateService.canComplete(currentSteps: todaySteps) {
                         Button {
                             completeGoalExplicitly()
                         } label: {
-                            Label(L10n.tr("goal.complete_button"), systemImage: "checkmark.circle.fill")
-                                .frame(maxWidth: .infinity)
+                            HStack(spacing: 8) {
+                                Image(systemName: "checkmark.circle.fill")
+                                Text(L10n.tr("goal.complete_button"))
+                            }
                         }
-                        .buttonStyle(.borderedProminent)
-                        .tint(MGTheme.primaryAction)
+                        .buttonStyle(MGPrimaryButtonStyle())
                         .disabled(isCompletingGoal)
                         .accessibilityLabel(L10n.tr("a11y.goal.complete"))
                         .accessibilityHint(L10n.tr("a11y.goal.complete.hint"))
-                    } else {
+                    } else if config.type != .timedFocus {
                         Text(completionHint)
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(MGTheme.inkSecondary)
                     }
                 }
             }
@@ -271,34 +410,41 @@ struct MorningGoalView: View {
     }
 
     private var goalCompleteCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Label(L10n.tr("goal.complete.success_title"), systemImage: "checkmark.seal.fill")
-                .font(.title3.weight(.semibold))
-                .accessibilityAddTraits(.isHeader)
-            Text(
-                config.type == .bibleChapter
-                    ? L10n.tr("goal.complete.success_bible")
-                    : L10n.tr("goal.complete.success_other")
-            )
-            .font(.subheadline)
-            .foregroundStyle(.secondary)
-            Button {
-                leaveGoalScreen()
-            } label: {
-                Text(L10n.tr("goal.back_home"))
-                    .frame(maxWidth: .infinity)
+        VStack(alignment: .leading, spacing: 0) {
+            SunriseLandscape(mood: .morningUnlocked)
+                .frame(height: 112)
+                .accessibilityHidden(true)
+
+            VStack(alignment: .leading, spacing: 12) {
+                Label(L10n.tr("goal.complete.success_title"), systemImage: "checkmark.seal.fill")
+                    .font(MGTheme.editorialTitleFont)
+                    .foregroundStyle(MGTheme.primaryAction)
+                    .accessibilityAddTraits(.isHeader)
+                Text(
+                    config.type == .bibleChapter
+                        ? L10n.tr("goal.complete.success_bible")
+                        : L10n.tr("goal.complete.success_other")
+                )
+                .font(.subheadline)
+                .foregroundStyle(MGTheme.inkSecondary)
+                Button {
+                    leaveGoalScreen()
+                } label: {
+                    Text(L10n.tr("goal.back_home"))
+                }
+                .buttonStyle(MGPrimaryButtonStyle())
+                .accessibilityLabel(L10n.tr("a11y.goal.back_home"))
+                .accessibilityHint(L10n.tr("a11y.goal.back_home.hint"))
             }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
-            .tint(MGTheme.primaryAction)
-            .frame(maxWidth: .infinity)
-            .accessibilityLabel(L10n.tr("a11y.goal.back_home"))
-            .accessibilityHint(L10n.tr("a11y.goal.back_home.hint"))
+            .padding(MGTheme.standardPadding)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(MGTheme.standardPadding)
-        .frame(maxWidth: .infinity, alignment: .leading)
         .background(MGTheme.surface)
         .clipShape(RoundedRectangle(cornerRadius: MGTheme.cardCornerRadius, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: MGTheme.cardCornerRadius, style: .continuous)
+                .strokeBorder(MGTheme.hairline, lineWidth: 1)
+        )
     }
 
     private var completionHint: String {

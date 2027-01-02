@@ -4,67 +4,52 @@ struct OnboardingStepHeader: View {
     let steps: [String]
     let currentIndex: Int
 
+    private var currentTitle: String {
+        guard steps.indices.contains(currentIndex) else { return "" }
+        return steps[currentIndex]
+    }
+
     var body: some View {
-        VStack(spacing: 20) {
-            ZStack {
-                Circle()
-                    .fill(
-                        LinearGradient(
-                            colors: [MGTheme.accent.opacity(0.35), MGTheme.accent.opacity(0.08)],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
+        VStack(alignment: .leading, spacing: 12) {
+            if currentIndex == 0 {
+                SunriseLandscape(mood: .dawnLocked)
+                    .frame(height: 132)
+                    .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 20, style: .continuous)
+                            .strokeBorder(MGTheme.hairline, lineWidth: 1)
                     )
-                    .frame(width: 72, height: 72)
-                Image(systemName: "sun.horizon.fill")
-                    .font(.system(size: 32))
-                    .foregroundStyle(MGTheme.accent)
+                    .accessibilityHidden(true)
             }
-            .accessibilityHidden(true)
 
-            Text(L10n.tr("onboarding.header.title"))
-                .font(.title.bold())
-                .accessibilityAddTraits(.isHeader)
+            HStack {
+                Text("Step \(currentIndex + 1) of \(steps.count) · \(currentTitle)")
+                    .font(.caption.weight(.semibold))
+                    .textCase(.uppercase)
+                    .tracking(0.8)
+                    .foregroundStyle(MGTheme.inkSecondary)
+                Spacer()
+            }
 
-            HStack(spacing: 8) {
-                ForEach(Array(steps.enumerated()), id: \.offset) { index, title in
-                    stepPill(index: index, title: title)
+            // Sleek segmented dawn progress bar
+            HStack(spacing: 5) {
+                ForEach(0..<steps.count, id: \.self) { index in
+                    Capsule()
+                        .fill(
+                            index <= currentIndex
+                                ? (index == currentIndex ? MGTheme.accent : MGTheme.primaryAction)
+                                : MGTheme.hairline
+                        )
+                        .frame(height: 4)
+                        .animation(.spring(response: 0.35, dampingFraction: 0.8), value: currentIndex)
                 }
             }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(L10n.tr("a11y.onboarding.header"))
             .accessibilityValue(L10n.tr("a11y.onboarding.step_format", currentIndex + 1, steps.count))
         }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 8)
-    }
-
-    private func stepPill(index: Int, title: String) -> some View {
-        let isCurrent = index == currentIndex
-        let isComplete = index < currentIndex
-        return VStack(spacing: 6) {
-            ZStack {
-                Circle()
-                    .fill(isCurrent ? MGTheme.accent : (isComplete ? MGTheme.accent.opacity(0.25) : Color(.tertiarySystemFill)))
-                    .frame(width: 28, height: 28)
-                if isComplete {
-                    Image(systemName: "checkmark")
-                        .font(.caption.bold())
-                        .foregroundStyle(MGTheme.accent)
-                } else {
-                    Text("\(index + 1)")
-                        .font(.caption.bold())
-                        .foregroundStyle(isCurrent ? MGTheme.onAccent : .secondary)
-                }
-            }
-            Text(title)
-                .font(.caption2)
-                .foregroundStyle(isCurrent ? .primary : .secondary)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
-        }
-        .frame(maxWidth: .infinity)
-        .accessibilityHidden(true)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.vertical, 6)
     }
 }
 
@@ -78,12 +63,12 @@ struct OnboardingSimulatorBanner: View {
                 .accessibilityHidden(true)
             Text(text)
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(MGTheme.inkSecondary)
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(MGTheme.accent.opacity(0.12))
-        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .background(MGTheme.dawnTint)
+        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
         .accessibilityElement(children: .combine)
     }
 }
@@ -95,11 +80,12 @@ struct OnboardingSectionTitle: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(title)
-                .font(.title2.bold())
+                .font(MGTheme.editorialHeroFont)
+                .foregroundStyle(.primary)
                 .accessibilityAddTraits(.isHeader)
             Text(subtitle)
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(MGTheme.inkSecondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)

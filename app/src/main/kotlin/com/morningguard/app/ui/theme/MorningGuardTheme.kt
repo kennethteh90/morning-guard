@@ -13,8 +13,10 @@ import androidx.compose.ui.graphics.Color
 
 private val Forest = Color(0xFF1B4332)
 private val ForestLight = Color(0xFF2D6A4F)
+private val DawnAmber = Color(0xFFD67420)
 private val Mint = Color(0xFF95D5B2)
-private val Cream = Color(0xFFF7F8F3)
+private val WarmLinen = Color(0xFFF8F4ED)
+private val WarmIvory = Color(0xFFFFFEFC)
 private val Dawn = Color(0xFFD8F3DC)
 
 private val LightColors = lightColorScheme(
@@ -22,22 +24,22 @@ private val LightColors = lightColorScheme(
     onPrimary = Color.White,
     primaryContainer = Dawn,
     onPrimaryContainer = Forest,
-    surfaceContainerLow = Color(0xFFEEF2EB),
-    surfaceContainer = Color(0xFFE7EDE5),
-    surfaceContainerHigh = Color(0xFFE1E8DF),
-    surfaceContainerHighest = Color(0xFFDBE5DB),
-    outlineVariant = Color(0xFFC4CFC5),
-    secondaryContainer = Color(0xFFE2EFE5),
+    surfaceContainerLow = Color(0xFFF2ECE2),
+    surfaceContainer = Color(0xFFECE5D9),
+    surfaceContainerHigh = Color(0xFFE6DFD2),
+    surfaceContainerHighest = Color(0xFFDFD7C8),
+    outlineVariant = Color(0xFFD4CCC0),
+    secondaryContainer = Color(0xFFE4F0E8),
     onSecondaryContainer = Forest,
     secondary = ForestLight,
     onSecondary = Color.White,
-    tertiary = Mint,
-    background = Cream,
-    onBackground = Color(0xFF1A1C1E),
-    surface = Color.White,
-    onSurface = Color(0xFF1A1C1E),
+    tertiary = DawnAmber,
+    background = WarmLinen,
+    onBackground = Color(0xFF1C1A18),
+    surface = WarmIvory,
+    onSurface = Color(0xFF1C1A18),
     surfaceVariant = Dawn,
-    onSurfaceVariant = Color(0xFF414941),
+    onSurfaceVariant = Color(0xFF5C544A),
 )
 
 private val DarkColors = darkColorScheme(

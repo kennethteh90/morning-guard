@@ -73,7 +73,7 @@ enum ScreenshotDemoSeeder {
                 book: "Psalm",
                 chapter: 23,
                 label: "Psalm 23:1",
-                excerpt: "The Lord is my shepherd; I shall not want.",
+                excerpt: "Yahweh is my shepherd: I shall lack nothing.",
                 verse: 1,
                 verseEnd: nil,
                 verseNumbers: "1",

@@ -5,16 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Morning Guard holds notifications while you finish a calm morning goal—Bible, steps, or focus—then shows one digest. Local-first on Android."
+      content="Morning Guard protects your first hours with a calm morning goal—Bible reading, a focus timer, or steps—while distractions wait. Local-first for Android and iPhone."
     />
     <meta property="og:title" content="Morning Guard — Calm mornings, on your terms" />
     <meta
       property="og:description"
-      content="Protect your morning window. Finish your goal first, then catch up on notifications in one digest."
+      content="Protect your morning window. Finish your goal first, then step into your day without the noise."
     />
     <meta
       property="og:image"
-      content="https://morning-guard.codingagents.cc/assets/screenshots/raw/home.png"
+      content="https://morning-guard.codingagents.cc/assets/screenshots/v2/home-light.png"
     />
     <meta property="og:url" content="https://morning-guard.codingagents.cc/" />
     <title>Morning Guard — Calm mornings, on your terms</title>
@@ -30,77 +30,102 @@
     <a class="skip-link" href="#landing-main">Skip to content</a>
 
     <header class="site-header" id="site-header">
-      <a class="brand" href="/">Morning Guard</a>
-      <nav class="site-nav" aria-label="Primary">
-<a href="#showcase">Screenshots</a>
-        <a href="#features">Features</a>
-        <a href="/privacy/">Privacy</a>
-      </nav>
-      <a
-        class="button button-sm header-cta"
-        href="https://play.google.com/store/apps/details?id=com.morningguard.app"
-        rel="noopener"
-        >Get the app</a
-      >
+      <div class="header-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="14" r="5" fill="#D67420" />
+              <path d="M3 17h18" stroke="#1B4332" stroke-width="2" stroke-linecap="round" />
+              <path d="M12 4v2.5M6.3 7.3l1.8 1.8M17.7 7.3l-1.8 1.8" stroke="#D67420" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M6 20h12" stroke="#1B4332" stroke-width="1.6" stroke-linecap="round" opacity="0.45" />
+            </svg>
+          </span>
+          Morning Guard
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#showcase">Preview</a>
+          <a href="#ritual">How it works</a>
+          <a href="#features">Features</a>
+          <a href="/demo/">iOS Demo</a>
+          <a href="/privacy/">Privacy</a>
+        </nav>
+        <a
+          class="button button-sm header-cta"
+          href="https://play.google.com/store/apps/details?id=com.morningguard.app"
+          rel="noopener"
+          >Get the app</a
+        >
+      </div>
     </header>
 
     <main id="landing-main">
+      <!-- Hero -->
       <section class="hero-shell" id="showcase" aria-labelledby="hero-heading">
         <div class="hero-bg" aria-hidden="true"></div>
         <div class="hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow">Android · Morning routine</p>
-            <h1 id="hero-heading">Protect your morning before the noise starts</h1>
+            <p class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              Android &amp; iPhone · Local-first morning routine
+            </p>
+            <h1 id="hero-heading">Protect your morning before the noise starts.</h1>
             <p class="lead">
-              Finish a simple goal first—Bible, a walk, or a quiet timer—while non-essential
-              notifications wait. Then catch up in one calm digest.
+              Finish one calm goal first—Bible reading, a quiet focus timer, or a morning walk—while
+              distractions wait. Then step into your day on your own terms.
             </p>
             <div class="hero-actions">
               <a
-                class="button"
+                class="button button-lg"
                 href="https://play.google.com/store/apps/details?id=com.morningguard.app"
                 rel="noopener"
                 >Get it on Google Play</a
               >
-</div>
+              <a class="button button-secondary button-lg" href="/demo/">
+                Try interactive demo
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+            <p class="platform-note">
+              <strong>Android</strong> holds non-essential alerts in one local digest.
+              <strong>iPhone</strong> shields chosen apps with Screen Time until your goal is done.
+            </p>
           </div>
 
           <div class="hero-device">
-            <p class="hero-device-label" id="showcase-heading">Preview</p>
             <div class="gallery gallery-hero" data-gallery aria-roledescription="carousel">
               <div class="gallery-frame">
                 <button type="button" class="gallery-nav gallery-prev" aria-label="Previous screenshot">
-                  ‹
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
                 </button>
-                <div class="gallery-viewport">
-                  <div class="gallery-track">
-                    <figure class="gallery-slide" data-caption="Morning gate — your goal comes first.">
-                      <div class="phone-bezel">
-                        <img src="/assets/screenshots/raw/home.png" alt="Home screen" width="1080" height="2400" fetchpriority="high" />
-                      </div>
-                    </figure>
-                    <figure class="gallery-slide" data-caption="Digest — see what was held, on your phone only.">
-                      <div class="phone-bezel">
-                        <img src="/assets/screenshots/raw/digest.png" alt="Digest screen" width="1080" height="2400" loading="lazy" />
-                      </div>
-                    </figure>
-                    <figure class="gallery-slide" data-caption="Goals — Bible, focus timer, or steps.">
-                      <div class="phone-bezel">
-                        <img src="/assets/screenshots/raw/goal.png" alt="Goal screen" width="1080" height="2400" loading="lazy" />
-                      </div>
-                    </figure>
-                    <figure class="gallery-slide" data-caption="Streaks — build the habit over time.">
-                      <div class="phone-bezel">
-                        <img src="/assets/screenshots/raw/stats.png" alt="Stats screen" width="1080" height="2400" loading="lazy" />
-                      </div>
-                    </figure>
+                <div class="phone-bezel">
+                  <div class="gallery-viewport">
+                    <div class="gallery-track">
+                      <figure class="gallery-slide" data-label="Dawn Gate" data-caption="Active morning gate — your goal comes first.">
+                        <img src="/assets/screenshots/v2/home-light.png" alt="Morning Guard home screen with sunrise landscape and active morning gate" fetchpriority="high" />
+                      </figure>
+                      <figure class="gallery-slide" data-label="Dark Mode" data-caption="Warm obsidian dark mode for quiet early mornings.">
+                        <img src="/assets/screenshots/v2/home-dark.png" alt="Morning Guard home screen in dark mode" loading="lazy" />
+                      </figure>
+                      <figure class="gallery-slide" data-label="Bible Goal" data-caption="Editorial serif scripture reading with verse highlights.">
+                        <img src="/assets/screenshots/v2/goal-bible.png" alt="Morning Bible reading goal showing Psalm 23" loading="lazy" />
+                      </figure>
+                      <figure class="gallery-slide" data-label="Focus Ring" data-caption="Calm circular dawn timer for distraction-free focus.">
+                        <img src="/assets/screenshots/v2/goal-focus.png" alt="Timed focus morning goal with circular dawn ring" loading="lazy" />
+                      </figure>
+                      <figure class="gallery-slide" data-label="Rhythm" data-caption="7-day morning rhythm and honest streak tracking.">
+                        <img src="/assets/screenshots/v2/stats.png" alt="Streak and stats screen with 7-day morning rhythm" loading="lazy" />
+                      </figure>
+                      <figure class="gallery-slide" data-label="Resting" data-caption="Outside your morning window — twilight sky, apps unlocked.">
+                        <img src="/assets/screenshots/v2/home-twilight.png" alt="Morning Guard resting outside the morning window under a twilight moon" loading="lazy" />
+                      </figure>
+                    </div>
                   </div>
                 </div>
                 <button type="button" class="gallery-nav gallery-next" aria-label="Next screenshot">
-                  ›
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
                 </button>
               </div>
-              <div class="gallery-dots" role="tablist" aria-label="Screenshot slides"></div>
+              <div class="gallery-pills" role="tablist" aria-label="Choose app screen"></div>
               <p class="gallery-caption" aria-live="polite"></p>
             </div>
           </div>
@@ -108,108 +133,195 @@
 
         <ul class="trust-cards" aria-label="Trust and privacy">
           <li>
-            <strong>Local-first</strong>
-            <span>Notification digest stays on your device</span>
+            <span class="trust-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </span>
+            <div>
+              <strong>Local-first by default</strong>
+              <span>Notification digests and settings stay strictly on your device.</span>
+            </div>
           </li>
           <li>
-            <strong>Transparent</strong>
-            <span>Clear disclosure before notification access</span>
+            <span class="trust-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <div>
+              <strong>Zero dark patterns</strong>
+              <span>Alarms, calls, bypass apps, and emergency passphrases always work.</span>
+            </div>
           </li>
           <li>
-            <strong>Your control</strong>
-            <span>Bypass list, optional sync, delete account anytime</span>
+            <span class="trust-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </span>
+            <div>
+              <strong>Open-source &amp; optional sync</strong>
+              <span>Use completely offline or enable encrypted cloud sync anytime.</span>
+            </div>
           </li>
         </ul>
       </section>
 
+      <!-- Interactive Living Horizon Showcase -->
+      <section class="section atmosphere-section" aria-labelledby="atmosphere-heading">
+        <div class="atmosphere-card">
+          <div class="atmosphere-canvas-wrap">
+            <canvas id="dawn-canvas" class="dawn-canvas" aria-label="Interactive Morning Guard dawn landscape"></canvas>
+            <div class="atmosphere-overlay-top">
+              <span class="atmosphere-status-pill" id="atmosphere-pill">Active gate</span>
+              <div class="mood-switcher" role="tablist" aria-label="Landscape mood">
+                <button type="button" class="mood-btn active" data-mood="dawnLocked" role="tab" aria-selected="true">Dawn</button>
+                <button type="button" class="mood-btn" data-mood="morningUnlocked" role="tab" aria-selected="false">Unlocked</button>
+                <button type="button" class="mood-btn" data-mood="twilightInactive" role="tab" aria-selected="false">Twilight</button>
+              </div>
+            </div>
+          </div>
+          <div class="atmosphere-copy">
+            <h2 id="atmosphere-heading">A living horizon that reflects your morning</h2>
+            <p id="atmosphere-desc">
+              During your protected window, the sun waits softly at the ridge. Complete your goal and
+              the morning opens into bright clear light—then settles into a quiet moonlit lake after hours.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section class="section" id="ritual" aria-labelledby="ritual-heading">
+        <div class="section-head">
+          <p class="section-eyebrow">The daily ritual</p>
+          <h2 id="ritual-heading">Three quiet steps before the inbox</h2>
+          <p class="section-lead">No nagging streaks or loud gamification—just a calm boundary that holds until you're ready.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="step-num">01</span>
+            <h3>Set your morning window</h3>
+            <p>Choose the hours you want protected—like 6:00 to 8:30 AM. Calls, alarms, and bypass apps always come through.</p>
+          </li>
+          <li>
+            <span class="step-num">02</span>
+            <h3>Complete one meaningful goal</h3>
+            <p>Read a Bible chapter, sit with a quiet focus timer, or hit your morning step target. Progress is verified calmly on-device.</p>
+          </li>
+          <li>
+            <span class="step-num">03</span>
+            <h3>Step into your day</h3>
+            <p>Your gate opens immediately. On Android, read held alerts in one clean digest; on iPhone, Screen Time shields lift automatically.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Features Bento -->
       <section class="section" id="features" aria-labelledby="features-heading">
         <div class="section-head">
-          <h2 id="features-heading">Built for real mornings</h2>
-          <p class="section-lead">Powerful enough to help, honest about what it touches.</p>
+          <p class="section-eyebrow">Designed for real mornings</p>
+          <h2 id="features-heading">Powerful enough to help, honest about what it touches</h2>
         </div>
-        <div class="feature-rows">
-          <article class="feature-row">
-            <div class="feature-text">
-              <h3>Morning gate</h3>
-              <p>
-                During your window, non-essential notifications are held from the status bar. Alarms,
-                phone calls, and apps you allow can still break through.
-              </p>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon feature-icon-dawn" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m8 6 4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg>
             </div>
+            <h3>Morning gate &amp; peace breaks</h3>
+            <p>
+              Keep distracting apps and non-essential alerts out of your first hour. Need another
+              quiet hour later in the day? Start a one-tap Peace Break anytime.
+            </p>
           </article>
-          <article class="feature-row">
-            <div class="feature-text">
-              <h3>Digest, not spam</h3>
-              <p>
-                Held alerts are stored on your phone and listed after your goal. Android does not let
-                apps put them back in the shade—you open what matters from the digest.
-              </p>
+          <article class="feature-card">
+            <div class="feature-icon feature-icon-forest" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
             </div>
+            <h3>Verifiable goals that stick</h3>
+            <p>
+              Read scripture in an editorial serif reader with verse highlights and notes, run a
+              circular dawn focus timer, or walk with Health Connect / HealthKit steps.
+            </p>
           </article>
-          <article class="feature-row">
-            <div class="feature-text">
-              <h3>Goals that count</h3>
-              <p>
-                Verifiable goals: Bible reading, timed focus, or Health Connect steps. Finish one,
-                then start your day on your terms.
-              </p>
+          <article class="feature-card">
+            <div class="feature-icon feature-icon-forest" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
             </div>
+            <h3>Digest on Android, Shields on iPhone</h3>
+            <p>
+              On Android, held notifications wait in a local-only digest until your goal is done. On
+              iPhone, native Screen Time shields protect chosen apps without touching your notifications.
+            </p>
           </article>
-          <article class="feature-row">
-            <div class="feature-text">
-              <h3>Local first, sync if you want</h3>
-              <p>
-                Notification text and settings stay on device. Optional sign-in syncs streaks and
-                Bible highlights— or stay in local-only mode.
-              </p>
+          <article class="feature-card">
+            <div class="feature-icon feature-icon-dawn" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             </div>
+            <h3>Local-first with encrypted notes</h3>
+            <p>
+              No account required. Optional sign-in syncs streaks and Bible highlights—with end-to-end
+              encrypted personal notes and one-tap account deletion.
+            </p>
           </article>
         </div>
       </section>
 
+      <!-- FAQ -->
       <section class="section section-alt" id="faq" aria-labelledby="faq-heading">
         <div class="section-head">
-          <h2 id="faq-heading">Common questions</h2>
+          <p class="section-eyebrow">Questions</p>
+          <h2 id="faq-heading">Clear answers before you install</h2>
         </div>
         <div class="faq-list">
           <details>
             <summary>Does Morning Guard upload my notifications?</summary>
             <p>
-              No. Notification title and text for held alerts are stored on your device for the digest
-              and are not uploaded to our servers. See the
-              <a href="/privacy/">privacy policy</a> for details.
+              No. On Android, notification title and text for held alerts stay strictly on your
+              device for the digest and are never uploaded. On iPhone, Morning Guard uses Screen Time
+              shields and never reads notifications at all. See the
+              <a href="/privacy/">privacy policy</a> for full details.
             </p>
           </details>
           <details>
             <summary>Do I need an account?</summary>
             <p>
-              No. Core features work without sign-in. An account is optional if you want cloud sync for
-              streaks and Bible highlights.
+              No. Every core feature works completely offline without sign-in. An account is optional
+              if you want cloud sync for streaks and Bible highlights across devices.
+            </p>
+          </details>
+          <details>
+            <summary>What if I have a real emergency during my morning window?</summary>
+            <p>
+              Alarms, phone calls, and apps on your bypass list are never blocked. You can also set a
+              hashed emergency passphrase to unlock everything immediately for one hour.
             </p>
           </details>
           <details>
             <summary>Why does this site open when I sign in?</summary>
             <p>
-              Magic-link email may open in the browser first. This page sends you back to the Android
-              app to complete sign-in—only when the link includes a sign-in code.
+              Magic-link email may open in the browser first. This page hands you right back to the
+              Morning Guard app to complete sign-in—only when the link includes a sign-in code.
             </p>
           </details>
         </div>
       </section>
 
+      <!-- CTA Band -->
       <section class="cta-band" aria-labelledby="cta-heading">
-        <h2 id="cta-heading">Ready for a quieter morning?</h2>
-        <p>Install Morning Guard on Android and set your first goal tonight.</p>
-        <a
-          class="button button-lg"
-          href="https://play.google.com/store/apps/details?id=com.morningguard.app"
-          rel="noopener"
-          >Get it on Google Play</a
-        >
+        <div class="cta-glow" aria-hidden="true"></div>
+        <div class="cta-content">
+          <h2 id="cta-heading">Ready for a quieter morning?</h2>
+          <p>Set your first morning window tonight and wake up to a calmer start.</p>
+          <div class="cta-actions">
+            <a
+              class="button button-cta-light button-lg"
+              href="https://play.google.com/store/apps/details?id=com.morningguard.app"
+              rel="noopener"
+              >Get it on Google Play</a
+            >
+            <a class="button button-cta-ghost button-lg" href="/demo/">Explore iOS Demo →</a>
+          </div>
+        </div>
       </section>
 
       <p class="muted sign-in-note">
-        Magic-link sign-in from email opens this site briefly, then returns you to the Android app.
+        Magic-link sign-in from email opens this site briefly, then returns you to the app.
       </p>
     </main>
 
@@ -231,12 +343,14 @@
       <div class="footer-grid">
         <div>
           <p class="footer-brand">Morning Guard</p>
-          <p class="muted">Calm mornings for Android · <code>com.morningguard.app</code></p>
+          <p class="muted">Calm mornings for Android &amp; iPhone · <code>com.morningguard.app</code></p>
         </div>
         <div class="footer-links">
+          <a href="/demo/">Interactive iOS Demo</a>
           <a href="/privacy/">Privacy policy</a>
+          <a href="https://github.com/kennethteh90/morning-guard" rel="noopener">GitHub</a>
           <a href="mailto:kenneth@codingagents.cc">kenneth@codingagents.cc</a>
-  </div>
+        </div>
       </div>
     </footer>
 
