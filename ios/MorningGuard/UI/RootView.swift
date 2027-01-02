@@ -77,10 +77,14 @@ struct RootView: View {
         guard let scene = appState.screenshotGuideScene else { return }
         try? await Task.sleep(for: .milliseconds(800))
         switch scene {
-        case "goal":
+        case "goal", "goal_focus":
             showGoal = true
         case "settings":
             showSettings = true
+        case "stats":
+            showStats = true
+        case "highlights":
+            showHighlights = true
         default:
             break
         }

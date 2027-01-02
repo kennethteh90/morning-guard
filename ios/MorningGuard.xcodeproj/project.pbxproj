@@ -25,6 +25,7 @@
 		3565C54DDCD6F1138B7D7CCD /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34878214D2A86E3258BC9B47 /* StatsView.swift */; };
 		39838EAEDDC02306160E4A1B /* MorningGuardApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0330BD22B2E0AE54225793F /* MorningGuardApp.swift */; };
 		3A319C31AAC5B2708DE58039 /* SettingsFormStyles.swift in Sources */ = {isa = PBXBuildFile; fileRef = B94B352DF766980329C975C2 /* SettingsFormStyles.swift */; };
+		3A6B2FB9AB3AD0F413DE7E00 /* SunriseLandscape.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9B080B265F5CB7F6CF14D3C /* SunriseLandscape.swift */; };
 		41278D220998DF81CE3632AD /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42993978A265440269330EE9 /* AppState.swift */; };
 		415043BA13D1B74C7CA486DE /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29FB39C52848C828709960F4 /* SettingsStore.swift */; };
 		4274072E4EEA4C8CB0267C16 /* BibleProxyConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 499E1D244A1C8245C9D8FA41 /* BibleProxyConfig.swift */; };
@@ -215,6 +216,7 @@
 		C0B8AA1262E1E8C6E594E9B1 /* SupabaseConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseConfig.swift; sourceTree = "<group>"; };
 		C1BCC9FF14F8C4AF6FE0469C /* RecoveryPasswordHostView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecoveryPasswordHostView.swift; sourceTree = "<group>"; };
 		C8BEACADB730FBB9D415ECAD /* AppGroupKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppGroupKeys.swift; sourceTree = "<group>"; };
+		C9B080B265F5CB7F6CF14D3C /* SunriseLandscape.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SunriseLandscape.swift; sourceTree = "<group>"; };
 		CA40742C4506B895EC0E8223 /* MGBottomAccessory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MGBottomAccessory.swift; sourceTree = "<group>"; };
 		CACA489CB0F83CBDDE5EC8AE /* MorningGoalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MorningGoalView.swift; sourceTree = "<group>"; };
 		CC04609DE5D3A40C0470AA12 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -366,6 +368,14 @@
 			path = MorningGuardMonitor;
 			sourceTree = "<group>";
 		};
+		4541BC1551B7783A2F5D3AAD /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				C9B080B265F5CB7F6CF14D3C /* SunriseLandscape.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
 		70E77DFD5CA0806A92558A19 /* Localization */ = {
 			isa = PBXGroup;
 			children = (
@@ -489,6 +499,7 @@
 			children = (
 				7ABA3E086BB2641E46DB630E /* Backup */,
 				E23BE943056E3ECFE07C406B /* Bible */,
+				4541BC1551B7783A2F5D3AAD /* Components */,
 				22FAB501E558C2E954BFB647 /* AccountView.swift */,
 				68D194A1FA3E9D61F393EA7E /* BibleReaderView.swift */,
 				F99E314604CBF15542E4EC9D /* EmergencyBypassView.swift */,
@@ -753,6 +764,7 @@
 				0F1574FFEF474497BAEB1E59 /* ShieldController.swift in Sources */,
 				C77AD622B37AEE8122777D52 /* ShieldGoalLaunchRouter.swift in Sources */,
 				3565C54DDCD6F1138B7D7CCD /* StatsView.swift in Sources */,
+				3A6B2FB9AB3AD0F413DE7E00 /* SunriseLandscape.swift in Sources */,
 				FBE9FD43606D5A9E635E8C7C /* SupabaseAuthService.swift in Sources */,
 				A7B662924D6F2FAC559E43FE /* SupabaseConfig.swift in Sources */,
 				7FC5A54DA647EB227D752C46 /* SyncAndRecoverySettingsSection.swift in Sources */,

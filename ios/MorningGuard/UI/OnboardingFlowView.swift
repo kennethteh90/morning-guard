@@ -408,14 +408,17 @@ struct OnboardingFlowView: View {
     }
 
     private var bottomBar: some View {
-        HStack(spacing: 16) {
+        HStack(spacing: 12) {
             if step > 0 {
                 Button(L10n.tr("common.back")) { step -= 1 }
-                    .buttonStyle(.bordered)
+                    .font(.body.weight(.medium))
+                    .foregroundStyle(MGTheme.forestText)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 14)
+                    .background(MGTheme.surfaceSubtle, in: RoundedRectangle(cornerRadius: 15, style: .continuous))
                     .accessibilityLabel(L10n.tr("common.back"))
                     .accessibilityHint(L10n.tr("a11y.onboarding.back"))
             }
-            Spacer()
             if step != 1 || !isSignedInForOnboarding {
                 Button(step == stepTitles.count - 1 ? L10n.tr("common.finish") : L10n.tr("common.continue")) {
                     if step == 1 {
@@ -426,17 +429,18 @@ struct OnboardingFlowView: View {
                         step += 1
                     }
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(MGTheme.accent)
+                .buttonStyle(MGPrimaryButtonStyle())
                 .disabled(isContinueDisabled || (step == 1 && isSendingMagicLink))
+                .opacity((isContinueDisabled || (step == 1 && isSendingMagicLink)) ? 0.5 : 1.0)
                 .accessibilityLabel(
                     step == stepTitles.count - 1 ? L10n.tr("a11y.onboarding.finish") : L10n.tr("a11y.onboarding.continue")
                 )
             }
         }
-        .padding(MGTheme.standardPadding)
-        .background(.bar)
-        .shadow(color: .black.opacity(0.08), radius: 8, y: -2)
+        .padding(.horizontal, MGTheme.standardPadding)
+        .padding(.top, 12)
+        .padding(.bottom, 16)
+        .background(MGTheme.background)
     }
 
     private var isContinueDisabled: Bool {
@@ -469,14 +473,25 @@ struct OnboardingFlowView: View {
     #endif
 
     private func featureRow(icon: String, title: String, detail: String) -> some View {
-        MGCard {
-            HStack(alignment: .top, spacing: 12) {
-                Image(systemName: icon)
-                    .foregroundStyle(MGTheme.accent)
-                    .accessibilityHidden(true)
+        MGCard(padding: 16) {
+            HStack(alignment: .top, spacing: 14) {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        .fill(MGTheme.dawnTint)
+                        .frame(width: 36, height: 36)
+                    Image(systemName: icon)
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundStyle(MGTheme.accent)
+                }
+                .accessibilityHidden(true)
+
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(title).font(.headline)
-                    Text(detail).font(.subheadline).foregroundStyle(.secondary)
+                    Text(title)
+                        .font(.headline)
+                        .foregroundStyle(.primary)
+                    Text(detail)
+                        .font(.subheadline)
+                        .foregroundStyle(MGTheme.inkSecondary)
                 }
             }
         }
